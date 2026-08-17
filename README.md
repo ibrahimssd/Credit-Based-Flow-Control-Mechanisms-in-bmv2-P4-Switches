@@ -4,9 +4,9 @@ A research project implementing and evaluating credit-based flow control in prog
 
 ## Overview
 
-This project addresses network congestion and buffer management challenges in Software-Defined Networks (SDN) through dynamic credit-based flow control mechanisms. By leveraging P4's programmability, we implement intelligent bandwidth management and congestion control directly in the data plane.
+This project addresses network congestion and buffer management challenges in Software-Defined Networks (SDN) through dynamic credit-based flow control mechanisms. By leveraging P4's programmability, [...]
 
-![Topology](image1)
+![Project topology](image1)
 
 The topology diagram above shows the experimental setup with:
 - **Clients (h1, h3)**: Source endpoints generating network traffic
