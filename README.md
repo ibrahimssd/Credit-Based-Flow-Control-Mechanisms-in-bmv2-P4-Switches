@@ -4,7 +4,16 @@ A research project implementing and evaluating credit-based flow control in prog
 
 ## Overview
 
-This project addresses network congestion and buffer management challenges in Software-Defined Networks (SDN) through dynamic credit-based flow control mechanisms. By leveraging P4's programmability, the implementation enables switches to intelligently manage buffer allocation, reduce packet loss, and ensure fair bandwidth distribution in network environments.
+This project addresses network congestion and buffer management challenges in Software-Defined Networks (SDN) through dynamic credit-based flow control mechanisms. By leveraging P4's programmability, we implement intelligent bandwidth management and congestion control directly in the data plane.
+
+![Topology](image1)
+
+The topology diagram above shows the experimental setup with:
+- **Clients (h1, h3)**: Source endpoints generating network traffic
+- **P4 Switches (S1, S2)**: Programmable switches implementing credit-based flow control with 10ms propagation delay and 1G bandwidth per link
+- **Server (h2)**: Destination endpoint receiving traffic
+- **Multiple Flows**: Flow 1 and Flow 2 traverse through the switch network with different paths and characteristics
+- **RTT**: Round-trip time of 60ms is measured for performance evaluation
 
 ## Key Features
 
