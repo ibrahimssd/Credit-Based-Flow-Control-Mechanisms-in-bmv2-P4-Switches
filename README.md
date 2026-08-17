@@ -1,73 +1,134 @@
-# Credits Based Flow Control
+# Credit-Based Flow Control Mechanisms in bmv2 P4 Switches
 
+A research project implementing and evaluating credit-based flow control in programmable network switches using the behavioral model v2 (bmv2) simulator and P4 programming language.
 
+## Overview
 
-## Getting started
+This project addresses network congestion and buffer management challenges in Software-Defined Networks (SDN) through dynamic credit-based flow control mechanisms. By leveraging P4's programmability, the implementation enables switches to intelligently manage buffer allocation, reduce packet loss, and ensure fair bandwidth distribution in network environments.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Key Features
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- **Credit-Based Flow Control**: Dynamic buffer management system that prevents congestion through credit distribution
+- **P4 Implementation**: Programmable forwarding behavior using P4 language for SDN switches
+- **bmv2 Simulation**: Comprehensive evaluation using the behavioral model v2 simulator
+- **Performance Optimization**: Enhanced network performance through intelligent congestion management
+- **Fair Bandwidth Distribution**: Equitable resource allocation across network flows
 
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.mpi-klsb.mpg.de/isiddig/credits-based-flow-control.git
-git branch -M main
-git push -uf origin main
+├── P4/                  # P4 switch program implementations
+├── Python/              # Control plane and simulation scripts
+├── HTML/                # Documentation and evaluation reports
+├── Shell/               # Setup and deployment scripts
+└── README.md
 ```
 
-## Integrate with your tools
+## Technologies & Tools
 
-- [ ] [Set up project integrations](https://gitlab.mpi-klsb.mpg.de/isiddig/credits-based-flow-control/-/settings/integrations)
+- **P4**: Network programming language for packet processing
+- **bmv2**: Behavioral model v2 - software switch implementation
+- **Python**: Control plane logic and traffic simulation
+- **Network Simulation**: Custom evaluation framework
 
-## Collaborate with your team
+## Prerequisites
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Automatically merge when pipeline succeeds](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-
-## Name
-Credit-Based Flow Control
-
-## Description
-The project mainly uses the programmable SDN switches to solve the problem of congestion control which caused by the flows in the network backbone. The project implements a technique that depends on the Credits assignment logic to push the bottleneck to the ingress switch which results in saving more bandwidth of the total capacity.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- P4 compiler and runtime
+- bmv2 software switch
+- Python 3.x
+- Network simulation environment
+- Linux/Unix operating system
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+
+### Setup Environment
+
+```bash
+# Clone the repository
+git clone https://github.com/ibrahimssd/Credit-Based-Flow-Control-Mechanisms-in-bmv2-P4-Switches.git
+cd Credit-Based-Flow-Control-Mechanisms-in-bmv2-P4-Switches
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+### Configure bmv2 and P4
+
+Ensure P4 development tools are installed:
+- P4 compiler
+- bmv2 runtime
+- Network simulation framework
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
+### Running Simulations
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+```bash
+# Deploy the P4 switch program
+python3 setup.py --deploy
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+# Execute traffic generation and flow control evaluation
+python3 run_simulation.py --topology <topology-file> --traffic-pattern <pattern>
+
+# Analyze results
+python3 analyze_results.py --output <results-directory>
+```
+
+### Configuration
+
+Modify configuration files to customize:
+- Buffer sizes and credit distribution policies
+- Traffic patterns and network topology
+- Performance metrics and evaluation parameters
+
+## Evaluation & Results
+
+The project evaluates credit-based flow control across multiple dimensions:
+
+- **Congestion Mitigation**: Reduction in packet loss and queue overflow
+- **Fairness**: Bandwidth distribution equity among flows
+- **Latency**: End-to-end packet delay under various loads
+- **Resource Efficiency**: Optimal utilization of buffer and link capacity
+
+Results are documented in the evaluation reports within the HTML documentation directory.
+
+## How It Works
+
+1. **Credit Distribution**: Switches issue credits to connected devices based on available buffer capacity
+2. **Credit-Based Transmission**: Devices only send packets when they possess sufficient credits
+3. **Dynamic Adjustment**: Credits are dynamically adjusted based on network conditions
+4. **Congestion Prevention**: Proactive buffer management prevents packet loss and network bottlenecks
+
+## Project Status
+
+🔄 **In Development** - Core functionality implemented, ongoing optimization and evaluation
+
+## Contributing
+
+Contributions are welcome! Please ensure your changes:
+- Follow P4 and Python coding standards
+- Include documentation for new features
+- Pass existing test suites
+- Update relevant documentation
+
+## Authors & Acknowledgment
+
+**Lead Developer**: Ibrahim Siddig
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-Currently, The project is stalling.
+[Specify your license here - e.g., MIT, Apache 2.0, etc.]
+
+## References & Further Reading
+
+- [P4 Language Specification](https://p4.org/)
+- [bmv2 Documentation](https://github.com/p4lang/behavioral-model)
+- [SDN Flow Control Research](https://en.wikipedia.org/wiki/Software-defined_networking)
+
+## Contact & Support
+
+For questions, issues, or collaboration inquiries, please open an issue on GitHub or contact the project maintainer.
+
+---
+
+**Last Updated**: August 2026
