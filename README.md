@@ -23,13 +23,48 @@ The topology diagram above shows the experimental setup with:
 - **Performance Optimization**: Enhanced network performance through intelligent congestion management
 - **Fair Bandwidth Distribution**: Equitable resource allocation across network flows
 
+## Network Topology
+
+![Network Topology](topology/topology.png)
+
+The evaluation uses a two-switch, three-host topology:
+
+| Element | Role | Address |
+|---------|------|---------|
+| **h1** | Client 1 | `10.0.1.2/24` |
+| **h3** | Client 3 | `10.0.3.2/24` |
+| **h2** | Server   | `10.0.2.2/24` |
+| **S1** | Ingress switch | — |
+| **S2** | Egress switch  | — |
+
+**Flows:**
+- **Flow 1**: h1 → S1 → S2 → h2
+- **Flow 2**: h3 → S1 → S2 → h2
+
+The S1–S2 link is the bottleneck, configured with 30 ms one-way delay giving a **round-trip time (RTT) of 60 ms**.
+
+The Mininet topology script is located at [`topology/topology.py`](topology/topology.py) and can be run with:
+
+```bash
+sudo python3 topology/topology.py
+```
+
 ## Project Structure
 
 ```
-├── P4/                  # P4 switch program implementations
-├── Python/              # Control plane and simulation scripts
-├── HTML/                # Documentation and evaluation reports
-├── Shell/               # Setup and deployment scripts
+├── topology/            # Topology scripts, rules, and diagram
+│   ├── topology.py      # Mininet topology (h1, h3, h2, S1, S2; RTT 60 ms)
+│   ├── topology.png     # Topology diagram
+│   ├── start.sh         # Start bmv2 switches via Vagrant
+│   ├── rebuild.sh       # Rebuild and restart switches
+│   └── s*-rules.txt     # Per-switch forwarding/queueing rules
+├── basic.p4             # Basic P4 forwarding program
+├── clone.p4             # P4 program with packet cloning for credit messages
+├── build/               # Compiled P4 JSON output
+├── benchmark_pcaps/     # Captured traffic and analysis plots
+├── compile.sh           # P4 compilation script
+├── forwarding_rules.sh  # Install forwarding rules (credit-based)
+├── control.sh           # Control plane management
 └── README.md
 ```
 
